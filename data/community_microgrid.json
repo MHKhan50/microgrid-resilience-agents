@@ -1,0 +1,13 @@
+{
+  "scenario_id": "GW-SYN-001",
+  "title": "Winter evening: constrained community microgrid",
+  "available_generation_kw": 145.0,
+  "reserve_margin_kw": 18.0,
+  "sites": [
+    {"site_id":"HOSP-01","name":"Community clinic","demand_kw":52,"criticality":5,"households":0,"solar_kw":4,"battery_kwh":80,"battery_soc":0.82},
+    {"site_id":"WTR-01","name":"Water pumping station","demand_kw":34,"criticality":5,"households":0,"solar_kw":2,"battery_kwh":50,"battery_soc":0.65},
+    {"site_id":"SHEL-01","name":"Community shelter","demand_kw":28,"criticality":4,"households":180,"solar_kw":3,"battery_kwh":45,"battery_soc":0.74},
+    {"site_id":"RES-01","name":"Residential cluster A","demand_kw":42,"criticality":3,"households":240,"solar_kw":12,"battery_kwh":30,"battery_soc":0.50},
+    {"site_id":"RES-02","name":"Residential cluster B","demand_kw":31,"criticality":2,"households":160,"solar_kw":8,"battery_kwh":24,"battery_soc":0.40}
+  ]
+}
