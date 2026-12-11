@@ -1,0 +1,146 @@
+{
+ "hours": 34589,
+ "missing_share": 0.011535459250050594,
+ "start": "2006-12-16 17:00:00",
+ "end": "2010-11-26 21:00:00",
+ "test_start": "2008-12-01",
+ "models": {
+  "naive_day": {
+   "all": {
+    "mae_kw": 0.8153026618521407,
+    "peak_mae_kw": 0.814998164813702,
+    "peak_underforecast_rate": 0.30547550432276654,
+    "n_days": 694
+   },
+   "winter": {
+    "mae_kw": 1.0567881345752013,
+    "peak_mae_kw": 1.0268060481587915,
+    "peak_underforecast_rate": 0.3181818181818182,
+    "n_days": 176
+   },
+   "summer": {
+    "mae_kw": 0.5337538782414277,
+    "peak_mae_kw": 0.5841352891156463,
+    "peak_underforecast_rate": 0.31547619047619047,
+    "n_days": 168
+   }
+  },
+  "naive_week": {
+   "all": {
+    "mae_kw": 0.8206117853636806,
+    "peak_mae_kw": 0.8578743434638358,
+    "peak_underforecast_rate": 0.3069164265129683,
+    "n_days": 694
+   },
+   "winter": {
+    "mae_kw": 1.0107455022512066,
+    "peak_mae_kw": 1.037646230717461,
+    "peak_underforecast_rate": 0.2897727272727273,
+    "n_days": 176
+   },
+   "summer": {
+    "mae_kw": 0.6202748123812127,
+    "peak_mae_kw": 0.6936882653061224,
+    "peak_underforecast_rate": 0.2857142857142857,
+    "n_days": 168
+   }
+  },
+  "ridge_expanding": {
+   "all": {
+    "mae_kw": 0.6348282270861645,
+    "peak_mae_kw": 0.7088507366285022,
+    "peak_underforecast_rate": 0.5244956772334294,
+    "n_days": 694
+   },
+   "winter": {
+    "mae_kw": 0.7821358358898874,
+    "peak_mae_kw": 0.8061916950090894,
+    "peak_underforecast_rate": 0.48863636363636365,
+    "n_days": 176
+   },
+   "summer": {
+    "mae_kw": 0.4748937339540138,
+    "peak_mae_kw": 0.549661445658872,
+    "peak_underforecast_rate": 0.5119047619047619,
+    "n_days": 168
+   }
+  },
+  "ridge_recent": {
+   "all": {
+    "mae_kw": 0.7046092364268869,
+    "peak_mae_kw": 0.8222860863861812,
+    "peak_underforecast_rate": 0.5489913544668588,
+    "n_days": 694
+   },
+   "winter": {
+    "mae_kw": 0.845613264027782,
+    "peak_mae_kw": 0.9053140187180414,
+    "peak_underforecast_rate": 0.5397727272727273,
+    "n_days": 176
+   },
+   "summer": {
+    "mae_kw": 0.530215958715432,
+    "peak_mae_kw": 0.5641215495811815,
+    "peak_underforecast_rate": 0.375,
+    "n_days": 168
+   }
+  },
+  "boosting_expanding": {
+   "all": {
+    "mae_kw": 0.6563023433557548,
+    "peak_mae_kw": 0.6800760542536308,
+    "peak_underforecast_rate": 0.41930835734870314,
+    "n_days": 694
+   },
+   "winter": {
+    "mae_kw": 0.8130300949373801,
+    "peak_mae_kw": 0.7959450692132226,
+    "peak_underforecast_rate": 0.3977272727272727,
+    "n_days": 176
+   },
+   "summer": {
+    "mae_kw": 0.5205112475048731,
+    "peak_mae_kw": 0.5522463058053957,
+    "peak_underforecast_rate": 0.43452380952380953,
+    "n_days": 168
+   }
+  },
+  "boosting_recent": {
+   "all": {
+    "mae_kw": 0.7127270849731994,
+    "peak_mae_kw": 0.7518132563171318,
+    "peak_underforecast_rate": 0.4610951008645533,
+    "n_days": 694
+   },
+   "winter": {
+    "mae_kw": 0.8440877859791038,
+    "peak_mae_kw": 0.8234966820571308,
+    "peak_underforecast_rate": 0.4318181818181818,
+    "n_days": 176
+   },
+   "summer": {
+    "mae_kw": 0.5360339143225877,
+    "peak_mae_kw": 0.5515749388347058,
+    "peak_underforecast_rate": 0.4107142857142857,
+    "n_days": 168
+   }
+  }
+ },
+ "paired": {
+  "ridge: recent - expanding (winter)": {
+   "diff": 0.05113636363636364,
+   "lo": -0.017045454545454544,
+   "hi": 0.11931818181818182
+  },
+  "boosting: recent - expanding (winter)": {
+   "diff": 0.03409090909090909,
+   "lo": -0.03977272727272727,
+   "hi": 0.10795454545454546
+  },
+  "boosting_expanding - naive_day (winter)": {
+   "diff": 0.07954545454545454,
+   "lo": 0.0,
+   "hi": 0.1590909090909091
+  }
+ }
+}
