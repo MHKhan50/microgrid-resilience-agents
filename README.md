@@ -51,3 +51,10 @@ Suggested GitHub repository: `gridweave-agenticops`
 
 ## License
 MIT. See `LICENSE`.
+
+## Real-data study: evening load and reserve through winter (in progress)
+`load_study/` uses the UCI household electric power data (one house near Paris, minute readings, Dec 2006 - Nov 2010;
+CC BY 4.0; downloaded at run time). At 15:00 each day it forecasts the 17:00-22:00 load a small microgrid must cover from
+storage, and asks which forecaster and training window keeps the reserve from running short in winter. Models:
+seasonal naive, ridge, gradient boosting; windows: all history vs last 8 weeks. Kaggle (CPU, Internet on):
+`notebooks/load_study_cpu.ipynb`; on a Mac: `pip3 install pandas scikit-learn matplotlib && python3 load_study/load_study.py --out load_study/results`.
