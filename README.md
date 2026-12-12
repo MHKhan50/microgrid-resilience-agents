@@ -1,6 +1,6 @@
 # GridWeave: Microgrid Resilience Agents
 
-Version `0.1.0`
+Version `0.2.0`
 
 **Local-first multi-agent decision-support prototype for community microgrid resilience.**
 

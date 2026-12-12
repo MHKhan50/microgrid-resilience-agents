@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Evening load forecasts for microgrid reserve sizing: point versus quantile forecasts"
+abstract: "On four years of one household's electricity use (UCI), the most accurate point forecasts left an evening reserve short on about half of winter days; a 90th-percentile forecast cut short days to 9%. Includes a synthetic multi-agent microgrid prototype."
+version: 0.2.0
+date-released: 2026-12-12
+type: software
+license: MIT
+repository-code: "https://github.com/MHKhan50/microgrid-resilience-agents"
+authors:
+  - family-names: Hussain
+    given-names: Muzammal
+    affiliation: "Independent researcher, Glasgow, United Kingdom"
+    orcid: "https://orcid.org/0009-0001-2570-5686"
+keywords:
+  - load forecasting
+  - microgrid
+  - quantile regression
+  - energy resilience
