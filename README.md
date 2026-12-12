@@ -81,8 +81,17 @@ the forecast peak by more than 20%, so a reserve sized on the forecast would hav
    (a kettle, an oven) sit far above it. A naive copy of a real past evening keeps one of those peaks.
 3. **The training window mattered little.** Using only the last 8 weeks was slightly worse than all history
    (winter short days +5 points for ridge, +3 for boosting; both intervals include zero).
-4. **For reserve sizing, a point forecast is the wrong target.** Even the best option left 29% of winter days short.
-   A reserve needs an upper quantile of the evening peak, not the expected load; that is the next step.
+4. **For reserve sizing, a point forecast is the wrong target.** Even the best point forecast left 29% of winter days
+   short. Gradient boosting trained for the 75th and 90th percentiles instead of the mean:
+
+| Upper forecast | Winter short days | Paired change vs last week's load [95% CI] | Winter MAE (kW) |
+|---|---|---|---|
+| 75th percentile | 20% | -9 points [-17, -2] | 0.93 |
+| 90th percentile | **9%** | -20 points [-27, -14] | 1.22 |
+
+5. **A quantile forecast cut short days by two-thirds, at a price.** The 90th-percentile forecast ran short on 9% of
+   winter days instead of 29%, but over-estimated a typical evening (MAE 1.22 kW): the reserve is larger and sits idle
+   more often. The quantile sets that trade-off explicitly; a point forecast hides it.
 
 Limits: one house, one climate; the 20% margin is a choice, not a standard. Status: complete for this question; the
 synthetic six-agent prototype above is unchanged.
