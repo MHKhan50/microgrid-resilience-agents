@@ -60,7 +60,8 @@ def features(h: pd.Series) -> pd.DataFrame:
 X_COLS = ["hour", "dow", "month", "lag24", "lag48", "lag168", "now", "mean24_at15"]
 
 
-def forecast(df: pd.DataFrame, model: str, window: str, refit_days: int = 28, recent_weeks: int = 8, seed=0) -> pd.Series:
+def forecast(df: pd.DataFrame, model: str, window: str, refit_days: int = 28, recent_weeks: int = 8, seed=0,
+             quantile: float | None = None) -> pd.Series:
     if model == "naive_day":
         return df.lag24.loc[df.index >= TEST_START]
     if model == "naive_week":
@@ -82,6 +83,9 @@ def forecast(df: pd.DataFrame, model: str, window: str, refit_days: int = 28, re
             pre = ColumnTransformer([("cat", OneHotEncoder(handle_unknown="ignore"), ["hour", "dow", "month"])],
                                     remainder=StandardScaler())
             m = make_pipeline(pre, Ridge(alpha=1.0))
+        elif quantile is not None:
+            m = HistGradientBoostingRegressor(loss="quantile", quantile=quantile, max_iter=300, learning_rate=0.05,
+                                              random_state=seed)
         else:
             m = HistGradientBoostingRegressor(max_iter=300, learning_rate=0.05, random_state=seed)
         m.fit(tr[X_COLS], tr.y)
@@ -121,11 +125,16 @@ def study(h: pd.Series):
         for w in ("expanding", "recent"):
             preds[f"{m}_{w}"] = forecast(df, m, w)
             print("done", m, w, flush=True)
+    for q in (0.75, 0.9):                                  # upper forecasts for reserve sizing
+        preds[f"boosting_q{int(q * 100)}"] = forecast(df, "boosting", "expanding", quantile=q)
+        print("done quantile", q, flush=True)
     res = {k: {"all": score(df, p), "winter": score(df, p, months=[12, 1, 2]), "summer": score(df, p, months=[6, 7, 8])}
            for k, p in preds.items()}
     paired = {f"{m}: recent - expanding (winter)": boot_diff(df, preds[f"{m}_recent"], preds[f"{m}_expanding"], [12, 1, 2])
               for m in ("ridge", "boosting")}
     paired["boosting_expanding - naive_day (winter)"] = boot_diff(df, preds["boosting_expanding"], preds["naive_day"], [12, 1, 2])
+    for q in ("q75", "q90"):
+        paired[f"boosting_{q} - naive_week (winter)"] = boot_diff(df, preds[f"boosting_{q}"], preds["naive_week"], [12, 1, 2])
     return df, preds, res, paired
 
 
