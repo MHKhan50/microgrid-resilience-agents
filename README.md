@@ -1,5 +1,7 @@
 # GridWeave: Microgrid Resilience Agents
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25127351.svg)](https://doi.org/10.5281/zenodo.25127351)
+
 Version `0.2.0`
 
 **Local-first multi-agent decision-support prototype for community microgrid resilience.**
