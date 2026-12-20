@@ -97,3 +97,9 @@ the forecast peak by more than 20%, so a reserve sized on the forecast would hav
 
 Limits: one house, one climate; the 20% margin is a choice, not a standard. Status: complete for this question; the
 synthetic six-agent prototype above is unchanged.
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
