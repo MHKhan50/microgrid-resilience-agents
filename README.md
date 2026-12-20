@@ -1,5 +1,7 @@
 # GridWeave: Microgrid Resilience Agents
 
+[![CI](https://github.com/MHKhan50/microgrid-resilience-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/microgrid-resilience-agents/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25127351.svg)](https://doi.org/10.5281/zenodo.25127351)
 
 Version `0.2.0`
@@ -97,6 +99,18 @@ the forecast peak by more than 20%, so a reserve sized on the forecast would hav
 
 Limits: one house, one climate; the 20% margin is a choice, not a standard. Status: complete for this question; the
 synthetic six-agent prototype above is unchanged.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+make run       # gridweave --help
+make docker    # build the image and run the CLI
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 
