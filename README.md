@@ -100,6 +100,20 @@ the forecast peak by more than 20%, so a reserve sized on the forecast would hav
 Limits: one house, one climate; the 20% margin is a choice, not a standard. Status: complete for this question; the
 synthetic six-agent prototype above is unchanged.
 
+## Use it: will the battery last tonight?
+
+```bash
+python -m gridweave.reserve load.csv --battery-kwh 10 --usable 0.8 --window 17-22 --loads loads.csv
+```
+
+For a home, shop or clinic with a battery or UPS and evening load shedding. Input is the load history from an
+inverter or smart meter (`time,kw`), and optionally a list of loads with priorities (`name,kw,priority`). Following
+findings 1, 4 and 5 above, tonight's need is the 90th percentile of the same evening window over the last 8 weeks,
+not an average forecast. The tool backtests that rule on the meter's own history (how often it would have run
+short), compares the need with the usable battery energy, and if the battery is too small lists which loads to
+switch off, lowest priority first. `--q` sets the safety level; a higher quantile means fewer short evenings and
+more unused reserve.
+
 ## Development
 
 ```bash
