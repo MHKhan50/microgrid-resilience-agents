@@ -6,3 +6,4 @@ reports/*.json
 build/
 dist/
 *.egg-info/
+ui-runs/
