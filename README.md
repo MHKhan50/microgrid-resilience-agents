@@ -12,6 +12,31 @@ GridWeave models a constrained winter-evening microgrid scenario and coordinates
 
 **Main finding (real data):** The most accurate forecast was the least safe.
 
+## Planning a real solar system day by day
+
+`gridweave.planner` works on one real system (a home, shop, clinic or farm); the community workflow above is
+unchanged. Every output is a proposal: switching is a person's decision.
+
+```bash
+gridweave plan --lat 29.4 --lon 72.6 --kwp 10 --battery-kwh 15 --generator-kw 8 --shedding "08-10,20-22" --lang ur
+gridweave pump --lat 29.4 --lon 72.6 --kwp 25 --pump-kw 15 --hours 6     # tube-well hours in the sunniest part of tomorrow
+gridweave faults inverter_export.csv --kwp 10 --weather-file today.json  # dirty panels, tripped strings, inverter off
+gridweave rotate --deficit-kw 40 --hours 4                                # fair rotation of cuts; critical sites kept on
+gridweave bill --import-kwh 300 --export-kwh 200 --import-price 60 --export-price 20 [--netted]
+```
+
+| Part | What it does |
+|---|---|
+| Solar forecast | Open-Meteo sunlight and temperature (free, no key) to PV output with a performance ratio and heat loss |
+| Hourly plan | solar to the load, surplus to the battery then export; shortfall from the battery, grid (unless shed), generator; unserved energy, cost and diesel |
+| Generator and battery | diesel by the usual linear fuel curve; battery cycles per day and years to end of life by cycling |
+| Load shedding | the grid's off hours from a schedule such as "08-10,20-22" |
+| Tube-well | pump hours placed where solar covers the pump |
+| Inverter data | Growatt, Huawei, Solis, SolarEdge-style exports; hours far below the forecast and zero output in sun |
+| Decisions | value of one more battery block or more panels, with payback; net metering and net billing bills |
+| Fairness | rotation of cuts by hours already cut, hours served per site |
+| Outputs | daily report in English or Urdu, a chart, a message draft |
+
 ## Easy start (no terminal needed)
 
 1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it.
