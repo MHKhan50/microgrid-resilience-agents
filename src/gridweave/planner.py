@@ -184,7 +184,7 @@ def read_inverter(path: Path) -> list[dict]:
         if len(r) <= ti or not r[ti].strip():
             continue
 
-        def num(i, unit_from=None):
+        def num(i, r=r):
             if i is None or i >= len(r) or not r[i].strip():
                 return None
             v = float(r[i].replace(",", ""))
