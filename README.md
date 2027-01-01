@@ -167,6 +167,18 @@ Suggested GitHub repository: `gridweave-agenticops`
 ## License
 MIT. See `LICENSE`.
 
+
+## Use it as an MCP server
+
+MCP (Model Context Protocol) is the open standard agents and AI apps use to find and call each other's tools.
+`gridweave-mcp` (or `python -m gridweave.mcp_server`) starts gridweave-agenticops as an MCP server over stdio, with no extra packages:
+its commands become tools that MUAVİN, other agents, or any MCP client can call. Commands that serve, send, publish
+or delete are not offered, so a person still takes those steps. A client configuration looks like:
+
+```json
+{"mcpServers": {"gridweave": {"command": "gridweave-mcp"}}}
+```
+
 ## Authors
 
 **Muzammal Hussain**

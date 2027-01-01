@@ -17,6 +17,7 @@ dev = ["pytest>=8.0"]
 
 [project.scripts]
 gridweave = "gridweave.cli:main"
+gridweave-mcp = "gridweave.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
